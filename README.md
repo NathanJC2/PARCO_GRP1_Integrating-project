@@ -190,6 +190,11 @@ the following four stages:
 | 4 | Output Image Conversion | Converts generated PGM output images into JPG format |
 
 #### D. Generated Output Images
+#### Sample Output Generation 
+
+| Original Input | Sequential C | Auto-Vectorized C | AVX2 Assembly |
+|:---:|:---:|:---:|:---:|
+| <img width="256" alt="Original Input" src="https://github.com/user-attachments/assets/fb6e2812-cfe6-4755-b739-6b5fada4188b" /> | <img width="256" alt="Sequential C" src="https://github.com/user-attachments/assets/61088b83-c28f-4c47-828a-81443d808a3c" /> | <img width="256" alt="Auto-Vectorized C" src="https://github.com/user-attachments/assets/5769cb4b-2228-4754-9d1e-dd6e6e0906cd" /> | <img width="256" alt="AVX2 Assembly" src="https://github.com/user-attachments/assets/2c845210-7433-43a0-a05b-ef0d54a9664d" /> |
 
 ### IV. Results and Performance Analysis
 
