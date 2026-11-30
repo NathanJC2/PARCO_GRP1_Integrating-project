@@ -25,11 +25,11 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 | `build.bat` | Automates the compilation and assembly of all project components, verifies compiler vectorization, and enables packed AVX2 magnitude processing. |
 | `run_all.bat` | Automates the complete workflow, including compilation, correctness verification, performance benchmarking, and output image conversion. |
 
-#### B. Newly Added Files
+#### B. Newly Added Supporting Files
 
 | File Name | Description |
 |---|---|
-| `convert_images.c` | Converts PNG and JPG input images into 8-bit grayscale binary PGM format for processing by the Sobel implementations. |
+| `convert_outputs_to_jpg.c` | Converts generated PGM output images into JPG format for easier visualization and comparison. |
 | `stb_image.h` | Provides image-loading and grayscale conversion functions required by the input image converter. |
 
 ### II. Design Methodology
