@@ -202,6 +202,7 @@ The throughput graph compares the number of megapixels processed per second by e
 <p align="justify">
 AVX2 Assembly achieved the highest throughput for most of the tested resolutions. It maintained relatively high throughput when processing larger images, demonstrating its ability to handle larger amounts of image data efficiently.
 </p>
+
 ##### 4. Output Image Comparison
 
 | Original Input | Sequential C |
@@ -211,7 +212,6 @@ AVX2 Assembly achieved the highest throughput for most of the tested resolutions
 | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/5769cb4b-2228-4754-9d1e-dd6e6e0906cd" /> | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/2c845210-7433-43a0-a05b-ef0d54a9664d" /> |
 <div align="center">
 **Figure 4. Original Input Image and Sobel Edge Detection Outputs (1024×1024)**
-</div>
 <br>
 <p align="justify">
 The output images are compared using the same grayscale input image to examine the results produced by the three implementations. The generated images show the edges detected by the Sobel filter.
