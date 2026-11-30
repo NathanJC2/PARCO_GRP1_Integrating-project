@@ -10,7 +10,7 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 
 ## Project Milestone #3
 
-### I. Code Files
+### I. Updated Code Files
 
 ### II. Design Methodology
 
@@ -23,56 +23,56 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 The mid-project milestone focuses on implementing the three versions of the Sobel Edge Detection algorithm and conducting initial tests to check their performance. The implementations include Sequential C, Auto-Vectorized C, and AVX2 Assembly. The output images are compared pixel by pixel to check if the three implementations produce correct and comparable results. Preliminary execution-time measurements are also collected to assess their performance. For this milestone, the tests were conducted using one sample image. Testing across different image resolutions and conducting more in-depth performance comparisons will be part of the final project (Milestone #3).
 </p>
 
-### Code Files
+### I. Code Files
 - **Sequential_C_version.c** – Implements the Sobel Edge Detection algorithm in C by processing image pixels sequentially. It calculates the horizontal and vertical gradients to detect edges and serves as the baseline for performance comparisons.
 - **AutoVectorized_C_version.c** – Implements Sobel Edge Detection in C using compiler optimizations to encourage automatic vectorization. It allows the compiler to process multiple pixels at once.
 - **AVX2_Assembly_version.asm** – Contains the initial assembly implementation of Sobel Edge Detection using AVX2 instructions and YMM registers to calculate the gradients of multiple pixels at once. Implementation will be further optimized in Milestone #3.
-
-### Supporting Files
 - **AVX2_C_driver.c** – Handles reading the input image, preparing the output buffer, calling the AVX2 assembly function, and saving the resulting image. It also measures execution time and calculates the average, median, and standard deviation of the benchmark results.
 - **convert_images.c** – Prepares the sample images for testing by converting them into the required format (PGM) for the implementations.
 
-### Benchmarking
+### II. Benchmarking
 <p align="justify">
 Each implementation is tested over 30 benchmark runs, with the Sobel operation repeated 100 times per run. The average, median, and standard deviation are calculated to summarize the execution-time measurements.
 </p>
 
-## Compilation and Execution
+### III. Compilation and Execution
 
-### Sequential C
+#### Sequential C
 ```bash
 gcc -Wall -std=c99 -O3 -fno-tree-vectorize -fno-tree-slp-vectorize Sequential_C_version.c -o sequential.exe -lm
 ./sequential.exe images/sample.pgm results/sample_sequential.pgm
 ```
 
-### Auto-Vectorized C
+#### Auto-Vectorized C
 ```bash
 gcc -Wall -std=c99 -O3 -march=native -ftree-vectorize -ffast-math "-fopt-info-vec-all=vectorization.txt" AutoVectorized_C_version.c -o autovectorized.exe -lm
 ./autovectorized.exe images/sample.pgm results/sample_autovectorized.pgm
 ```
 
-### AVX2 Assembly
+#### AVX2 Assembly
 ```bash
 nasm -f win64 AVX2_Assembly_version.asm -o AVX2_Assembly_version.obj
 gcc -Wall -std=c99 -O3 AVX2_C_driver.c AVX2_Assembly_version.obj -o avx2.exe -lm
 ./avx2.exe images/sample.pgm results/sample_avx2.pgm
 ```
 
-## I. Abstract
+## Project Milestone #1
+
+### I. Abstract
 <p align="justify">
 Image filtering is a common operation in image processing and within the field of technology. Yet, it is not limited to just technology. Medical and industrial fields utilize this feature to reduce noise within images, clear and smooth out surroundings, and enhance visuals to perform optimally. However, applying filters to high-resolution images can involve substantial computational work due to the high amount of pixels needed to be processed. This process is usually done one at a time through sequential implementation, increasing the processing time as image resolution grows. This project aims to investigate the use of data-level parallelism to improve the performance of image filtering. <strong>The project will implement Sobel edge detection using three approaches: Sequential C, compiler-auto-vectorized C, and x86-64 AVX2 assembly</strong>. The performance of these implementations will be evaluated using images with different resolutions, with execution time and speedup serving as the primary metrics. <strong>The output images will also be compared pixel by pixel to check whether all three implementations produce the correct results</strong>. 
 </p> 
 
-## II. Proposed Project Description
+### II. Proposed Project Description
 
-### A. Inputs
+#### A. Inputs
 <p align="justify">
 The inputs will be images in PNG and JPEG formats. These images will be converted into grayscale before being processed. This is because the Sobel Edge detection algorithm detects edges by calculating changes in pixel intensity between neighboring pixels. Converting the images first will allow the algorithm to work with only one intensity value per pixel instead of processing the red, green, and blue values separately. This will make the calculations simpler and reduce the amount of data that needs to be processed. The project will also use images with different dimensions to compare the execution times of the <strong>sequential C, compiler-auto-vectorized C, and x86-64 AVX2 assembly implementations</strong> and see how image size affects their performance.
 <p align="justify">
 Each pixel will be represented by an 8-bit unsigned integer with an intensity value ranging from 0 to 255, where 0 represents black and 255 represents white. The pixel values will be stored in a one-dimensional array. The image width and height will be used to determine the position of each pixel so that all three implementations will use the same input data when performing the Sobel calculations. Using the same images will also help ensure a fair comparison of their execution times and allow the project to check whether all three implementations produce the correct output.
 </p>
 
-### B. Proposed Process
+#### B. Proposed Process
 <p align="justify">
 The project will focus on implementing the Sobel edge detection algorithm <strong>using three approaches: Sequential C, compiler-auto-vectorized C, and x86-64 AVX2 assembly. The project aims to identify and compare the performance of these implementations across different image resolutions and determine how their execution times and relative speedups change as the amount of image data increases.</strong>
 <p align="justify">
@@ -87,21 +87,21 @@ Research done by Jain et al. (2016), who investigated parallel Sobel edge detect
 All three implementations will use the same input images at several resolutions to ensure fair comparison. Their execution times will be measured across different image resolutions. Speedup will be calculated by dividing the sequential C execution time by the parallel execution time across different image resolutions to evaluate performance. <strong>The comparison will examine whether compiler auto-vectorization and manually implemented AVX2 instructions improve execution time and whether the observed speedups change with image resolution. To verify correctness, the output images produced by all three implementations will be compared pixel by pixel to check whether they produce matching intensity values. </strong>
 </p>
 
-### C. Outputs
+#### C. Outputs
 <p align="justify">
 The main outputs of the project will be the edge-detected images saved to disk in the target output format, along with detailed execution measurements. These outputs will provide performance benchmarks <strong>comparing sequential execution, compiler-auto-vectorized execution, and AVX2-accelerated execution</strong> across various image resolutions.
 <p align="justify">
 <strong>The results will also include a comparison of the execution times and speedups of the compiler-auto-vectorized C and AVX2 implementations against the sequential C implementation.</strong> The outputs of all three implementations will be compared pixel by pixel to check whether they produce matching edge-detected images. The execution times and speedups will be presented in tables to make it easier to compare their performance across different image resolutions.
 </p>
 
-## III. Target Platform
+### III. Target Platform
 <p align="justify">
 <strong>The project will use C for the sequential implementation and compiler auto-vectorization, and x86-64 AVX2 assembly language for the AVX2 implementation.</strong> The assembly kernel will be called from the C program. Development and testing will be performed on a computer that supports AVX2. GCC and NASM will be used to compile and execute the program. <strong>The computer used for testing must support AVX2 instructions to execute the AVX2 implementation. Compiler optimization reports or generated assembly will be used to verify that GCC generates SIMD instructions for the compiler-auto-vectorized C implementation.</strong>
 <p align="justify">
 Performance will be evaluated by comparing the execution times of all three implementations across different image resolutions. <strong>The speedup of the compiler-auto-vectorized C and AVX2 implementations will also be calculated relative to the sequential C implementation.</strong>
 </p>
 
-## IV. Mid-Project Milestone
+### IV. Mid-Project Milestone
 <p align="justify">
 <strong>By week 10, the sequential C implementation, compiler-auto-vectorized C implementation, and an initial version of the AVX2 assembly implementation of the Sobel edge detection algorithm should be completed.</strong> All three implementations will be tested using sample images to verify that they produce correct and comparable edge-detected outputs. <strong>Preliminary execution-time measurements will also be collected using images with different resolutions to assess the performance of the compiler-auto-vectorized C and AVX2 implementations compared to the sequential baseline. The output images will also be compared pixel by pixel to check for correctness.</strong> Any errors or performance issues identified during testing will be addressed before the final demonstration.
 </p>
