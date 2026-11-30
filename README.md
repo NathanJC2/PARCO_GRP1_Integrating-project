@@ -40,7 +40,30 @@ The process starts by preparing the input images which are then processed by eac
 
 ### IV. Results and Performance Analysis
 
+The execution times of the three implementations were measured using eight grayscale images with different resolutions. Each implementation was tested using 30 samples, with 100 kernel executions per sample. The average execution time was used to compare their performance.
+
 #### A. Execution-Time Comparison
+
+**Table 1. Average Execution Time Comparison**
+
+| Resolution | Sequential C (ms) | Auto-Vectorized C (ms) | AVX2 Assembly (ms) |
+|:---:|---:|---:|---:|
+| 256×256 | 0.469908 | **0.302887** | 0.399009 |
+| 512×512 | 2.165483 | 2.906802 | **2.165208** |
+| 678×452 | 2.460280 | 1.267210 | **0.901495** |
+| 1024×1024 | 7.286524 | 4.526057 | **3.179979** |
+| 1280×720 | 6.491813 | 3.889522 | **2.760808** |
+| 1920×1080 | 14.402970 | 8.980304 | **6.212372** |
+| 2560×1440 | 27.823860 | 20.301370 | **12.134900** |
+| 3840×2160 | 84.938770 | 45.194970 | **24.481790** |
+
+*Note: Bold values indicate the lowest execution time for each resolution.*
+
+The results show that AVX2 Assembly achieved the lowest average execution time in seven out of eight test cases. Auto-Vectorized C performed best for the 256×256 image, recording 0.302887 ms.
+
+For the 512×512 image, Auto-Vectorized C recorded a higher execution time of 2.906802 ms compared to Sequential C at 2.165483 ms. AVX2 Assembly recorded 2.165208 ms, which was almost identical to the Sequential C result.
+
+As image resolution increased, the advantage of AVX2 Assembly became more noticeable. For the largest image, 3840×2160, AVX2 Assembly completed the operation in 24.481790 ms, compared to 84.938770 ms for Sequential C. This shows that the AVX2 implementation was particularly effective when processing larger images.
 
 #### B. Speedup Comparison
 
