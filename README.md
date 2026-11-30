@@ -12,6 +12,26 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 
 ### I. Updated Code Files
 
+#### A. Newly Added Files
+
+| File Name | Description |
+|---|---|
+| `verify_outputs.c` | Automates correctness verification through 24 image test cases, 144 pixel-by-pixel comparisons, and five intermediate AVX2 verification tests. |
+| `benchmark_all.c` | Automates performance benchmarking across eight image resolutions and three Sobel implementations. Calculates execution time, throughput, speedup, time reduction, and other statistical measurements. |
+| `timing.h` | Provides a shared high-resolution timing mechanism to ensure consistent execution time measurements across all three implementations. |
+| `hardware_info.c` | Collects system information, including processor specifications, AVX2 support, RAM, operating system, compiler version, and assembler version. |
+| `convert_outputs_to_jpg.c` | Converts generated PGM output images into grayscale JPG images for easier viewing, comparison, and documentation. |
+| `stb_image_write.h` | Provides image-writing functions required by the PGM-to-JPG conversion utility. |
+| `build.bat` | Automates the compilation and assembly of all project components, verifies compiler vectorization, and enables packed AVX2 magnitude processing. |
+| `run_all.bat` | Automates the complete workflow, including compilation, correctness verification, performance benchmarking, and output image conversion. |
+
+#### B. Newly Added Files
+
+| File Name | Description |
+|---|---|
+| `convert_images.c` | Converts PNG and JPG input images into 8-bit grayscale binary PGM format for processing by the Sobel implementations. |
+| `stb_image.h` | Provides image-loading and grayscale conversion functions required by the input image converter. |
+
 ### II. Design Methodology
 
 #### A. System Overview
