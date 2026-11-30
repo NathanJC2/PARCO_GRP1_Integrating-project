@@ -75,15 +75,16 @@ The execution times of the three implementations were measured using eight grays
 | 1920×1080 | 14.402970 | 8.980304 | **6.212372** |
 | 2560×1440 | 27.823860 | 20.301370 | **12.134900** |
 | 3840×2160 | 84.938770 | 45.194970 | **24.481790** |
-</div>
 
 *Note: Bold values indicate the lowest execution time for each resolution.*
-
+</div>
+<p alignment ="justify">
 The results show that AVX2 Assembly achieved the lowest average execution time in seven out of eight test cases. Auto-Vectorized C performed best for the 256×256 image, recording 0.302887 ms.
 
 For the 512×512 image, Auto-Vectorized C recorded a higher execution time of 2.906802 ms compared to Sequential C at 2.165483 ms. AVX2 Assembly recorded 2.165208 ms, which was almost identical to the Sequential C result.
 
 As image resolution increased, the advantage of AVX2 Assembly became more noticeable. For the largest image, 3840×2160, AVX2 Assembly completed the operation in 24.481790 ms, compared to 84.938770 ms for Sequential C. This shows that the AVX2 implementation was particularly effective when processing larger images.
+</p>
 
 #### B. Speedup Comparison
 Speedup measures how much faster an implementation performs compared to the Sequential C implementation, which serves as the baseline.
@@ -113,11 +114,13 @@ A speedup greater than 1 indicates that the implementation is faster than Sequen
 | 3840×2160 | 1.00× | 1.88× | 3.47× |
 </div>
 
+<p alignment ="justify">
 The AVX2 Assembly implementation achieved its highest speedup of approximately 3.47× when processing the 3840×2160 image. This means that it completed the Sobel operation approximately 3.47 times faster than Sequential C for that resolution.
 
 Auto-Vectorized C also achieved improvements in most test cases, with its highest speedup of approximately 1.94× for the 678×452 image. However, it recorded a speedup of only 0.74× for the 512×512 image, indicating that it performed slower than the baseline.
 
 Overall, AVX2 Assembly provided the greatest speedup for most of the tested resolutions. The results demonstrate that explicit SIMD optimization can provide significant performance improvements, particularly when processing larger images.
+</p>
 
 #### C. Throughput Comparison
 Throughput measures the number of pixels processed per second. It is expressed in megapixels per second (MP/s), where a higher value indicates that an implementation can process more pixels within the same amount of time.
@@ -200,8 +203,9 @@ AVX2 Assembly achieved the highest throughput for most of the tested resolutions
 | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/fb6e2812-cfe6-4755-b739-6b5fada4188b" /> | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/61088b83-c28f-4c47-828a-81443d808a3c" /> |
 | Auto-Vectorized C | AVX2 Assembly |
 | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/5769cb4b-2228-4754-9d1e-dd6e6e0906cd" /> | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/2c845210-7433-43a0-a05b-ef0d54a9664d" /> |
-
+<div align="center">
 **Figure 4. Original Input Image and Sobel Edge Detection Outputs (1024×1024)**
+</div>
 
 The output images are compared using the same grayscale input image to examine the results produced by the three implementations. The generated images show the edges detected by the Sobel filter.
 
