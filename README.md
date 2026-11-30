@@ -106,7 +106,7 @@ Performance will be evaluated by comparing the execution times of all three impl
 <strong>By week 10, the sequential C implementation, compiler-auto-vectorized C implementation, and an initial version of the AVX2 assembly implementation of the Sobel edge detection algorithm should be completed.</strong> All three implementations will be tested using sample images to verify that they produce correct and comparable edge-detected outputs. <strong>Preliminary execution-time measurements will also be collected using images with different resolutions to assess the performance of the compiler-auto-vectorized C and AVX2 implementations compared to the sequential baseline. The output images will also be compared pixel by pixel to check for correctness.</strong> Any errors or performance issues identified during testing will be addressed before the final demonstration.
 </p>
 
-## V. References
+## References
 
 Almomany, A., Al-Omari, A., Jarrah, A., Tawalbeh, M., & Alqudah, A. (2020). An OpenCL-based parallel acceleration of aSobel edge detection algorithm Using IntelFPGA technology. South African Computer Journal, 32(1). https://doi.org/10.18489/sacj.v32i1.749
 
