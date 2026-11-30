@@ -163,10 +163,12 @@ To provide a clearer comparison of the three implementations, graphs and process
 **Figure 1. Average Execution Time Comparison Across Different Image Resolutions**
 </div>
 
-
+<p>
 The graph compares the average execution times of Sequential C, Auto-Vectorized C, and AVX2 Assembly across the eight tested resolutions.
 
 The results show that execution time generally increases as image resolution increases because more pixels need to be processed. AVX2 Assembly has the lowest execution time for most of the tested resolutions, while Auto-Vectorized C performs best for the smallest image.
+</p>
+
 
 ##### 2. Speedup Graph
 
@@ -175,10 +177,12 @@ The results show that execution time generally increases as image resolution inc
 **Figure 2. Speedup Comparison Against Sequential C**
 </div>
 
-
+<p>
 The speedup graph presents the performance improvements of Auto-Vectorized C and AVX2 Assembly relative to Sequential C. Sequential C serves as the baseline with a speedup of 1.00×.
 
 AVX2 Assembly achieved the highest speedup for most resolutions, with its largest improvement occurring at 3840×2160. Auto-Vectorized C also showed improvements in most tests, although its performance was less consistent.
+</p>
+
 
 
 ### V. AHA Moments
