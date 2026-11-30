@@ -146,14 +146,13 @@ $$
 | 2560×1440 | 132.49 | 181.58 | 303.78 |
 | 3840×2160 | 97.65 | 183.52 | 338.80 |
 </div>
+<p align="justify">
+The results show that AVX2 Assembly achieved the highest throughput in seven out of eight test cases. Its highest recorded throughput was approximately 339.94 MP/s for the 678×452 image. For larger images, AVX2 Assembly maintained a throughput of approximately 303.78 to 338.80 MP/s. 
 
-The results show that AVX2 Assembly achieved the highest throughput in seven out of eight test cases. Its highest recorded throughput was approximately 339.94 MP/s for the 678×452 image.
-
-For larger images, AVX2 Assembly maintained a throughput of approximately 303.78 to 338.80 MP/s. In comparison, Sequential C generally recorded lower throughput, ranging from approximately 97.65 to 143.97 MP/s.
-
-Auto-Vectorized C also achieved higher throughput than Sequential C in most tests. However, its throughput decreased to 90.18 MP/s for the 512×512 image, making it the slowest implementation for that test.
+In comparison, Sequential C generally recorded lower throughput, ranging from approximately 97.65 to 143.97 MP/s. Auto-Vectorized C also achieved higher throughput than Sequential C in most tests. However, its throughput decreased to 90.18 MP/s for the 512×512 image, making it the slowest implementation for that test. 
 
 These results indicate that AVX2 Assembly was generally able to process more pixels per second than the other implementations, especially for medium-sized and larger images.
+</p>
 
 #### D. Graphs and Output Image Comparison
 
@@ -166,7 +165,7 @@ To provide a clearer comparison of the three implementations, graphs and process
 **Figure 1. Average Execution Time Comparison Across Different Image Resolutions**
 </div>
 <br>
-<p>
+<p align="justify">
 The graph compares the average execution times of Sequential C, Auto-Vectorized C, and AVX2 Assembly across the eight tested resolutions.
 
 The results show that execution time generally increases as image resolution increases because more pixels need to be processed. AVX2 Assembly has the lowest execution time for most of the tested resolutions, while Auto-Vectorized C performs best for the smallest image.
@@ -189,7 +188,7 @@ The speedup graph presents the performance improvements of Auto-Vectorized C and
 <img width="3870" height="1916" alt="throughput" src="https://github.com/user-attachments/assets/d4dc0dc1-e43d-4ad0-8df5-ffba769d4de5" />
 **Figure 3. Throughput Comparison Across Different Image Resolutions**
 </div>
-
+<br>
 The throughput graph compares the number of megapixels processed per second by each implementation.
 
 AVX2 Assembly achieved the highest throughput for most of the tested resolutions. It maintained relatively high throughput when processing larger images, demonstrating its ability to handle larger amounts of image data efficiently.
