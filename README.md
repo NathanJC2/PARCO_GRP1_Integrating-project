@@ -362,7 +362,10 @@ The visual comparison helps demonstrate that the optimizations maintain the expe
 
 
 ### V. AHA Moments
-
+- **Prefetching eliminates Unified Memory page-fault spikes, not raw FLOPs:** Plain CUDA Unified Memory shows huge worst-case latency spikes (up to $7,637.312\ \mu\text{s}$ at $2^{20}$ elements, $256,582.855\ \mu\text{s}$ at $2^{26}$, and $1,492,041.260\ \mu\text{s}$ at $2^{28}$ for block size 256) caused by on-demand host-to-device page migrations during kernel execution. Adding `cudaMemPrefetchAsync` moves data proactively, stabilizing min/max execution times and lifting average speedup from single digits to roughly **$28\times$** at $2^{26}$ and $2^{28}$.
+- **Extra Unified Memory hints add overhead at smaller problem sizes:** At $2^{20}$ elements, `CUDA Prefetch` alone at block size 256 achieves the fastest average time ($81.233\ \mu\text{s}$, $17.33\times$), whereas layering on page creation ($103.938\ \mu\text{s}$) or memory advice ($106.269\ \mu\text{s}$) introduces extra runtime/API overhead without improving throughput—and scaling up to 1024 threads per block further degrades small-vector performance ($171.421\ \mu\text{s}$ to $363.194\ \mu\text{s}$).
+- **Speedup plateaus around $\sim 28\times$ because dot product is memory-bandwidth bound:** Across $2^{26}$ and $2^{28}$ elements, all prefetched variants (with or without page creation and memory advice) converge to nearly identical speedups ($27.84\times\text{--}28.80\times$) across block sizes 256, 512, and 1024. Once on-demand page-fault stalls are eliminated, execution is governed by GPU global memory bandwidth and parallel reduction synchronization rather than raw arithmetic throughput.
+- **CPU `YMM` SIMD rivals un-prefetched CUDA Unified Memory on smaller datasets:** At $2^{20}$ elements, 256-bit `YMM` SIMD ($385.100\ \mu\text{s}$, $3.66\times$) approaches un-prefetched CUDA Unified Memory at block size 256 ($348.353\ \mu\text{s}$, $4.04\times$) and outperforms `CUDA Prefetch + Page Creation` at block size 1024 ($363.194\ \mu\text{s}$), demonstrating that wide CPU vector registers remain competitive when GPU memory-management overhead dominates short kernels.
 #### A. Challenges Encountered
 
 #### B. Important Discoveries
