@@ -49,10 +49,131 @@ All three implementations use the same Sobel algorithm and input images, but the
 ### III. Testing Methodology
 
 #### A. Correctness Verification
+<p align="justify">
+An automated correctness verification program, under the filename verify_outputs.c, was implemented to ensure that the optimization implementations produce the same output as the sequential implementation and an independent reference implementation. Each implementation is executed in correctness-only mode to avoid unnecessary performance measurements during verification. Additionally, the program also validates the dimensions of the generated images before performing pixel-by-pixel comparsions.
+</p>
+
+| No. | Test Case | Resolution | Purpose |
+|---:|---|---|---|
+| 1 | Black | 32 × 32 | Verify zero-intensity processing |
+| 2 | White | 32 × 32 | Verify maximum-intensity processing |
+| 3 | Uniform | 32 × 32 | Verify constant-intensity processing |
+| 4 | Vertical | 35 × 32 | Validate horizontal gradient calculation |
+| 5 | Horizontal | 35 × 32 | Validate vertical gradient calculation |
+| 6 | Checkerboard | 32 × 32 | Evaluate alternating pixel intensities |
+| 7 | Gradient | 32 × 32 | Evaluate gradual intensity changes |
+| 8 | Random | 32 × 32 | Test varying pixel intensity combinations |
+| 9 | Diagonal Pattern | 32 × 32 | Evaluate combined gradient calculations |
+| 10 | Diagonal Edges | 32 × 32 | Verify diagonal edge detection |
+| 11 | Low-Contrast Random | 32 × 32 | Validate magnitude calculation and rounding |
+| 12 | Small 1×1 | 1 × 1 | Verify single-pixel border handling |
+| 13 | Small 2×2 | 2 × 2 | Verify images without interior pixels |
+| 14 | Small 3×3 | 3 × 3 | Verify the minimum valid Sobel neighborhood |
+| 15 | Width 15 | 15 × 3 | Verify scalar-only processing |
+| 16 | Width 16 | 16 × 3 | Verify scalar-only processing |
+| 17 | Width 17 | 17 × 3 | Test below the first SIMD boundary |
+| 18 | Width 18 | 18 × 3 | Verify one complete 16-pixel SIMD block |
+| 19 | Width 19 | 19 × 3 | Verify one SIMD block with scalar cleanup |
+| 20 | Width 31 | 31 × 3 | Verify SIMD processing with remaining pixels |
+| 21 | Width 32 | 32 × 3 | Verify SIMD processing and scalar cleanup |
+| 22 | Width 33 | 33 × 3 | Test below the second SIMD boundary |
+| 23 | Width 34 | 34 × 3 | Verify two complete 16-pixel SIMD blocks |
+| 24 | Width 35 | 35 × 3 | Verify two SIMD blocks with scalar cleanup |
+| | **Total** | **24 test cases** | 
+
+<p align="justify">
+The SIMD boundary tests use image widths of 15, 16, 17, 18, 19, 31, 32, 33, 34, and 35 pixels to evaluate processing near vector block boundaries. Each test image, six comparisons were performed.
+  - Sequential C vs Reference
+  - Auto-Vectorized C vs. Reference
+  - AVX2 Assembly vs. Reference
+  - Sequential C vs. Auto-Vectorized C
+  - Sequential C vs. AVX2 Assembly
+  - Auto-Vectorized C vs. AVX2 Assembly
+</p>
+
+#### Correctness Test Results
+| Implementation Comparison | Passed | Failed | Mismatches | MAE | Max Difference |
+|---|---:|---:|---:|---:|---:|
+| Sequential C vs. Reference | 24/24 | 0 | 0 | 0.000000 | 0 |
+| Auto-Vectorized C vs. Reference | 24/24 | 0 | 0 | 0.000000 | 0 |
+| AVX2 Assembly vs. Reference | 24/24 | 0 | 0 | 0.000000 | 0 |
+| Sequential C vs. Auto-Vectorized C | 24/24 | 0 | 0 | 0.000000 | 0 |
+| Sequential C vs. AVX2 Assembly | 24/24 | 0 | 0 | 0.000000 | 0 |
+| Auto-Vectorized C vs. AVX2 Assembly | 24/24 | 0 | 0 | 0.000000 | 0 |
+| **Total** | **144/144** | **0** | **0** | **0.000000** | **0** |
+
+#### Intermediate AVX2 Test Results
+| Verification Stage | Matching SIMD Lanes | Status |
+|---|---:|---|
+| Horizontal Gradient (Gx) | 4/4 | PASS |
+| Vertical Gradient (Gy) | 4/4 | PASS |
+| Squared Magnitude | 4/4 | PASS |
+| Rounded Magnitude | 4/4 | PASS |
+| Packed Output | 4/4 | PASS |
+| **Total** | **20/20** | **PASS** |
 
 #### B. Performance Benchmarking
+<p align="justify">
+To evaluate and compare the computational performance of Sequential C, Auto-Vectorized C, and AVX2 Assembly against varying image resolution. The procedure utilizes the Sequential C version as the baseline for the comparison and determines how different resolutions affect the execution time and optimization efficiency.
+</p>
+
+<p align="justify">
+The procedure uses a single image, sample.pgm, as the source grayscale image, with the program automatically generating eight image resolutions ranging from 256 x 256 to 3840 x 2160 through nearest-neighbor resizing. This is done to ensure that all three implementations process identical input images to ensure a fair comparison.
+</p>
+
+<p align="justify">
+The program records the following as its performance metrics:
+  
+  - Average execution time: Mean processing time per Sobel operation.
+  - Median execution time: Middle value of the collected timing samples.
+  - Minimum execution time: Fastest recorded sample.
+  - Maximum execution time: Slowest recorded sample.
+  - Standard deviation: Measures the variability and consistency of execution times.
+  - Throughput: Number of megapixels processed per second.
+  - Speedup: Performance improvement relative to Sequential C.
+  - Time reduction: Percentage decrease in execution time relative to Sequential C.
+</p>
 
 #### C. Execution Procedure
+<p align="justify">
+The project includes two automated batch scripts, build.bat and run_all.bat, to simplify compilation, correctness verification, performance benchmarking, and output image conversion.
+</p>
+
+```bat
+build.bat
+```
+<p align="justify">
+The build script automatically performs the following stages:
+</p>
+
+| Stage | Description |
+|---:|---|
+| 1 | Builds the Sequential C baseline |
+| 2 | Verifies the scalar baseline assembly |
+| 3 | Builds the Auto-Vectorized C implementation |
+| 4 | Assembles the AVX2 implementation |
+| 5 | Builds the AVX2 C driver |
+| 6 | Builds the input image converter |
+| 7 | Builds the correctness verification program |
+| 8 | Builds the kernel object files |
+| 9 | Builds the automated benchmark collector |
+| 10 | Builds the hardware information utility |
+| 11 | Builds the PGM-to-JPG output converter |
+
+```bat
+run_all.bat
+```
+<p align="justify">
+The script automatically calls `build.bat` before performing
+the following four stages:
+</p>
+
+| Stage | Process | Description |
+|---:|---|---|
+| 1 | Correctness Verification | Executes 24 image test cases, 144 pixel-by-pixel comparisons, and five intermediate AVX2 tests |
+| 2 | Source Image Validation | Checks whether the required grayscale source image exists |
+| 3 | Performance Benchmarking | Benchmarks all three implementations across eight image resolutions |
+| 4 | Output Image Conversion | Converts generated PGM output images into JPG format |
 
 #### D. Generated Output Images
 
