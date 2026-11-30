@@ -165,7 +165,7 @@ To provide a clearer comparison of the three implementations, graphs and process
 <img width="1189" height="590" alt="execution" src="https://github.com/user-attachments/assets/19f3c5fa-89a4-48de-bc92-2e795bb6ed1a" />
 **Figure 1. Average Execution Time Comparison Across Different Image Resolutions**
 </div>
-
+<br>
 <p>
 The graph compares the average execution times of Sequential C, Auto-Vectorized C, and AVX2 Assembly across the eight tested resolutions.
 
@@ -206,7 +206,7 @@ AVX2 Assembly achieved the highest throughput for most of the tested resolutions
 <div align="center">
 **Figure 4. Original Input Image and Sobel Edge Detection Outputs (1024×1024)**
 </div>
-
+<br>
 The output images are compared using the same grayscale input image to examine the results produced by the three implementations. The generated images show the edges detected by the Sobel filter.
 
 All three implementations received a PASS status in the recorded correctness tests across all eight image resolutions. This indicates that their outputs passed the project's correctness checks.
