@@ -169,20 +169,52 @@ The graph compares the average execution times of Sequential C, Auto-Vectorized 
 The results show that execution time generally increases as image resolution increases because more pixels need to be processed. AVX2 Assembly has the lowest execution time for most of the tested resolutions, while Auto-Vectorized C performs best for the smallest image.
 </p>
 
-
 ##### 2. Speedup Graph
 
 <div align="center">
 <img width="1189" height="590" alt="speedup" src="https://github.com/user-attachments/assets/ccdc4ab4-d1a1-4f6f-ba28-23c3937ba1bb" />
 **Figure 2. Speedup Comparison Against Sequential C**
 </div>
-
+<br>
 <p>
 The speedup graph presents the performance improvements of Auto-Vectorized C and AVX2 Assembly relative to Sequential C. Sequential C serves as the baseline with a speedup of 1.00×.
 
 AVX2 Assembly achieved the highest speedup for most resolutions, with its largest improvement occurring at 3840×2160. Auto-Vectorized C also showed improvements in most tests, although its performance was less consistent.
 </p>
 
+##### 3. Throughput Graph
+
+<div align="center">
+<img width="3870" height="1916" alt="throughput" src="https://github.com/user-attachments/assets/d4dc0dc1-e43d-4ad0-8df5-ffba769d4de5" />
+**Figure 3. Throughput Comparison Across Different Image Resolutions**
+</div>
+
+The throughput graph compares the number of megapixels processed per second by each implementation.
+
+AVX2 Assembly achieved the highest throughput for most of the tested resolutions. It maintained relatively high throughput when processing larger images, demonstrating its ability to handle larger amounts of image data efficiently.
+
+##### 4. Output Image Comparison
+
+<div align="center">
+| Original Input | Sequential C |
+|:---:|:---:|
+| <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/fb6e2812-cfe6-4755-b739-6b5fada4188b" />
+ | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/61088b83-c28f-4c47-828a-81443d808a3c" />
+ |
+
+| Auto-Vectorized C | AVX2 Assembly |
+|:---:|:---:|
+| <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/5769cb4b-2228-4754-9d1e-dd6e6e0906cd" />
+ | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/2c845210-7433-43a0-a05b-ef0d54a9664d" />
+ |
+**Figure 4. Original Input Image and Sobel Edge Detection Outputs (1024×1024)**
+</div>
+<br>
+The output images are compared using the same grayscale input image to examine the results produced by the three implementations. The generated images show the edges detected by the Sobel filter.
+
+All three implementations received a PASS status in the recorded correctness tests across all eight image resolutions. This indicates that their outputs passed the project's correctness checks.
+
+The visual comparison helps demonstrate that the optimizations maintain the expected Sobel edge detection results while improving execution performance.
 
 
 ### V. AHA Moments
