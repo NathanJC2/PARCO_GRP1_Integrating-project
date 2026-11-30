@@ -8,7 +8,7 @@
 
 Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3uR_T?usp=sharing
 
-## Final Project Report
+## Project Milestone #3
 
 ### I. Code Files
 
@@ -18,7 +18,7 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 
 ### IV. AHA Moments
 
-## Mid-Project Milestone
+## Project Milestone #2
 <p align="justify">
 The mid-project milestone focuses on implementing the three versions of the Sobel Edge Detection algorithm and conducting initial tests to check their performance. The implementations include Sequential C, Auto-Vectorized C, and AVX2 Assembly. The output images are compared pixel by pixel to check if the three implementations produce correct and comparable results. Preliminary execution-time measurements are also collected to assess their performance. For this milestone, the tests were conducted using one sample image. Testing across different image resolutions and conducting more in-depth performance comparisons will be part of the final project (Milestone #3).
 </p>
