@@ -78,7 +78,7 @@ The execution times of the three implementations were measured using eight grays
 
 *Note: Bold values indicate the lowest execution time for each resolution.*
 </div>
-<p alignment ="justify">
+<p align="justify">
 The results show that AVX2 Assembly achieved the lowest average execution time in seven out of eight test cases. Auto-Vectorized C performed best for the 256×256 image, recording 0.302887 ms.
 
 For the 512×512 image, Auto-Vectorized C recorded a higher execution time of 2.906802 ms compared to Sequential C at 2.165483 ms. AVX2 Assembly recorded 2.165208 ms, which was almost identical to the Sequential C result.
@@ -114,7 +114,7 @@ A speedup greater than 1 indicates that the implementation is faster than Sequen
 | 3840×2160 | 1.00× | 1.88× | 3.47× |
 </div>
 
-<p alignment ="justify">
+<p align="justify">
 The AVX2 Assembly implementation achieved its highest speedup of approximately 3.47× when processing the 3840×2160 image. This means that it completed the Sobel operation approximately 3.47 times faster than Sequential C for that resolution.
 
 Auto-Vectorized C also achieved improvements in most test cases, with its highest speedup of approximately 1.94× for the 678×452 image. However, it recorded a speedup of only 0.74× for the 512×512 image, indicating that it performed slower than the baseline.
@@ -179,10 +179,8 @@ The results show that execution time generally increases as image resolution inc
 **Figure 2. Speedup Comparison Against Sequential C**
 </div>
 <br>
-<p>
-The speedup graph presents the performance improvements of Auto-Vectorized C and AVX2 Assembly relative to Sequential C. Sequential C serves as the baseline with a speedup of 1.00×.
-
-AVX2 Assembly achieved the highest speedup for most resolutions, with its largest improvement occurring at 3840×2160. Auto-Vectorized C also showed improvements in most tests, although its performance was less consistent.
+<p align="justify">
+The speedup graph presents the performance improvements of Auto-Vectorized C and AVX2 Assembly relative to Sequential C. Sequential C serves as the baseline with a speedup of 1.00×. AVX2 Assembly achieved the highest speedup for most resolutions, with its largest improvement occurring at 3840×2160. Auto-Vectorized C also showed improvements in most tests, although its performance was less consistent.
 </p>
 
 ##### 3. Throughput Graph
@@ -207,11 +205,11 @@ AVX2 Assembly achieved the highest throughput for most of the tested resolutions
 **Figure 4. Original Input Image and Sobel Edge Detection Outputs (1024×1024)**
 </div>
 <br>
+<p align="justify">
 The output images are compared using the same grayscale input image to examine the results produced by the three implementations. The generated images show the edges detected by the Sobel filter.
-
 All three implementations received a PASS status in the recorded correctness tests across all eight image resolutions. This indicates that their outputs passed the project's correctness checks.
-
 The visual comparison helps demonstrate that the optimizations maintain the expected Sobel edge detection results while improving execution performance.
+</p>
 
 
 ### V. AHA Moments
