@@ -42,7 +42,7 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 
 #### D. Graphs and Output Image Comparison
 
-### IV. AHA Moments
+### V. AHA Moments
 
 #### A. Challenges Encountered
 
@@ -50,7 +50,7 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 
 #### C. Lessons Learned
 
-### V. Conclusion
+### VI. Conclusion
 
 ## Project Milestone #2
 <p align="justify">
