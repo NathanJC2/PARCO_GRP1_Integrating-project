@@ -23,6 +23,12 @@ The process starts by preparing the input images which are then processed by eac
 </p>
 
 #### B. Sobel Edge Detection Algorithm
+<p align="justify">
+The Sobel Edge Detection algorithm is used to detect edges in an image by finding changes in pixel intensity between neighboring pixels. It uses two 3x3 kernels to calculate the horizontal gradient Gy and vertical gradient Gy. The horizontal gradient detects changes from left to right while the vertical gradient detects changes from top to bottom. These calculations help identify the edges and show where the pixel intensity changes the most.
+</p>
+<p align="justify">
+After calculating the two gradients, the algorithm combines them using the gradient magnitude formula, G=Gx2+Gy2, to determine the strength of each edge. Higher values indicate stronger edges while lower values indicate weaker edges or areas with little change in pixel intensity. The resulting values are rounded and limited to the range of 0 to 255 to match the valid grayscale pixel values. Since the algorithm needs a complete 3x3 group of neighboring pixels, the outermost row and column are assigned a value of zero. All three implementations follow the same algorithm to generate their edge-detected images. This allows their outputs to be compared fairly.
+</p>
 
 #### C. Implementation of the Three Approaches
 
