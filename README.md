@@ -72,6 +72,36 @@ For the 512×512 image, Auto-Vectorized C recorded a higher execution time of 2.
 As image resolution increased, the advantage of AVX2 Assembly became more noticeable. For the largest image, 3840×2160, AVX2 Assembly completed the operation in 24.481790 ms, compared to 84.938770 ms for Sequential C. This shows that the AVX2 implementation was particularly effective when processing larger images.
 
 #### B. Speedup Comparison
+Speedup measures how much faster an implementation performs compared to the Sequential C implementation, which serves as the baseline.
+
+It is calculated using the following formula:
+
+$$
+\text{Speedup} =
+\frac{\text{Sequential C Average Time}}
+{\text{Optimized Implementation Average Time}}
+$$
+
+A speedup greater than 1 indicates that the implementation is faster than Sequential C. A speedup below 1 indicates that it takes longer to execute.
+
+**Table 2. Speedup Comparison Against Sequential C**
+
+| Resolution | Sequential C | Auto-Vectorized C | AVX2 Assembly |
+|:---:|---:|---:|---:|
+| 256×256 | 1.00× | 1.55× | 1.18× |
+| 512×512 | 1.00× | 0.74× | 1.00× |
+| 678×452 | 1.00× | 1.94× | 2.73× |
+| 1024×1024 | 1.00× | 1.61× | 2.29× |
+| 1280×720 | 1.00× | 1.67× | 2.35× |
+| 1920×1080 | 1.00× | 1.60× | 2.32× |
+| 2560×1440 | 1.00× | 1.37× | 2.29× |
+| 3840×2160 | 1.00× | 1.88× | 3.47× |
+
+The AVX2 Assembly implementation achieved its highest speedup of approximately 3.47× when processing the 3840×2160 image. This means that it completed the Sobel operation approximately 3.47 times faster than Sequential C for that resolution.
+
+Auto-Vectorized C also achieved improvements in most test cases, with its highest speedup of approximately 1.94× for the 678×452 image. However, it recorded a speedup of only 0.74× for the 512×512 image, indicating that it performed slower than the baseline.
+
+Overall, AVX2 Assembly provided the greatest speedup for most of the tested resolutions. The results demonstrate that explicit SIMD optimization can provide significant performance improvements, particularly when processing larger images.
 
 #### C. Throughput Comparison
 
