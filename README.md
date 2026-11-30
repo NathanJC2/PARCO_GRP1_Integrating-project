@@ -45,6 +45,20 @@ All three implementations use the same Sobel algorithm and input images, but the
 </p>
 
 #### D. Input, Process, and Output
+A. Input
+<p align="justify">
+The system uses grayscale PGM images with different resolutions as input. Each pixel has a value ranging from 0 to 255 where 0 represents black and 255 represents white. Using grayscale images makes the process simpler because each pixel only needs one intensity value instead of separate red, green, and blue values.
+</p>
+
+B. Process
+<p align="justify">
+The input images are processed using the three implementations: Sequential C, Auto-Vectorized C, and AVX2 Assembly. Each implementation applies the Sobel algorithm to detect edges by calculating the horizontal and vertical gradients of the pixels. The Sequential C implementation processes pixels one at a time while the Auto-Vectorized C and AVX2 Assembly implementations use SIMD instructions to process multiple data values at the same time. All three implementations use the same input images and Sobel algorithm to make sure their results can be compared fairly.
+</p>
+
+C. Output
+<p align="justify">
+Each implementation produces an edge-detected PGM image that shows the edges found in the input image. The output images are compared pixel by pixel to check if all three implementations produce the same results. The system also records their execution times and calculates the speedups of the Auto-Vectorized C and AVX2 Assembly implementations compared to the Sequential C implementation. These results are used to compare the performance of the three implementations across different image resolutions.
+</p>
 
 ### III. Testing Methodology
 
