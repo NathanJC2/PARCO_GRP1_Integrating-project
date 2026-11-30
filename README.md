@@ -31,6 +31,18 @@ After calculating the two gradients, the algorithm combines them using the gradi
 </p>
 
 #### C. Implementation of the Three Approaches
+<p align="justify">
+The Sequential C implementation serves as the baseline for comparing the performance of the three approaches. It processes the image pixels one at a time and calculates the horizontal and vertical gradients using the Sobel algorithm. Compiler auto-vectorization is disabled so that the code processes the pixels sequentially. Its execution time is used as the basis for calculating the speedups of the other two implementations.
+</p>
+<p align="justify">
+The Auto-Vectorized C implementation uses C code with compiler optimizations that allow GCC to generate SIMD instructions automatically. These instructions allow the processor to handle multiple pixel values at the same time instead of processing them one by one. This helps reduce the time needed to process the image. Compiler reports are also used to check if GCC has successfully vectorized parts of the code.
+</p>
+<p align="justify">
+The AVX2 Assembly implementation uses x86-64 assembly language and AVX2 instructions to process multiple pixel values at the same time. It uses 256-bit YMM registers to handle groups of data in a single operation. Unlike the Auto-Vectorized C implementation where GCC generates the SIMD instructions, the AVX2 implementation uses instructions written directly in assembly language. This gives more control over how the pixel data is processed and aims to improve the speed of the Sobel algorithm.
+</p>
+<p align="justify">
+All three implementations use the same Sobel algorithm and input images, but they differ in how they process the pixel data. This allows the project to compare their execution times and determine how each approach performs across different image resolutions.
+</p>
 
 #### D. Input, Process, and Output
 
