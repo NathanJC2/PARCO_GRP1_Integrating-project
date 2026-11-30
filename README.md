@@ -15,7 +15,12 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 ### II. Design Methodology
 
 #### A. System Overview
-
+<p align="justify">
+The project focuses on comparing the performance of three implementations of the Sobel Edge Detection algorithm: Sequential C, Auto-Vectorized C, and AVX2 Assembly. The system uses grayscale PGM images with different resolutions to see how each implementation performs when processing images of different sizes. The same input images are used for all three implementations to make sure that the comparison is fair and that they produce the same results.
+</p>
+<p align="justify">
+The process starts by preparing the input images which are then processed by each implementation to detect edges. The Sequential C implementation processes pixels one at a time and serves as the baseline for comparison. Meanwhile, the Auto-Vectorized C and AVX2 Assembly implementations use SIMD instructions to process multiple pixel values at the same time. After processing, each implementation produces an edge-detected image. The output images are compared pixel by pixel to check if they match while their execution times and speedups are measured to compare their performance across different image resolutions.
+</p>
 #### B. Sobel Edge Detection Algorithm
 
 #### C. Implementation of the Three Approaches
