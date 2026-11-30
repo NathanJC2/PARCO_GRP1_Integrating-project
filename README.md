@@ -14,11 +14,43 @@ Video link: https://drive.google.com/drive/folders/1mfhHtx5UtS8-gigl6woks9RYltI3
 
 ### II. Design Methodology
 
+#### A. System Overview
+
+#### B. Sobel Edge Detection Algorithm
+
+#### C. Implementation of the Three Approaches
+
+#### D. Input, Process, and Output
+
 ### III. Testing Methodology
 
-#### Results and Performance Analysis
+#### A. Correctness Verification
+
+#### B. Performance Benchmarking
+
+#### C. Execution Procedure
+
+#### D. Generated Output Images
+
+### IV. Results and Performance Analysis
+
+#### A. Execution-Time Comparison
+
+#### B. Speedup Comparison
+
+#### C. Throughput Comparison
+
+#### D. Graphs and Output Image Comparison
 
 ### IV. AHA Moments
+
+#### A. Challenges Encountered
+
+#### B. Important Discoveries
+
+#### C. Lessons Learned
+
+### V. Conclusion
 
 ## Project Milestone #2
 <p align="justify">
