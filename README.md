@@ -386,13 +386,35 @@ The visual comparison helps demonstrate that the optimizations maintain the expe
 - **Extra Unified Memory hints add overhead at smaller problem sizes:** At $2^{20}$ elements, `CUDA Prefetch` alone at block size 256 achieves the fastest average time ($81.233\ \mu\text{s}$, $17.33\times$), whereas layering on page creation ($103.938\ \mu\text{s}$) or memory advice ($106.269\ \mu\text{s}$) introduces extra runtime/API overhead without improving throughput—and scaling up to 1024 threads per block further degrades small-vector performance ($171.421\ \mu\text{s}$ to $363.194\ \mu\text{s}$).
 - **Speedup plateaus around $\sim 28\times$ because dot product is memory-bandwidth bound:** Across $2^{26}$ and $2^{28}$ elements, all prefetched variants (with or without page creation and memory advice) converge to nearly identical speedups ($27.84\times\text{--}28.80\times$) across block sizes 256, 512, and 1024. Once on-demand page-fault stalls are eliminated, execution is governed by GPU global memory bandwidth and parallel reduction synchronization rather than raw arithmetic throughput.
 - **CPU `YMM` SIMD rivals un-prefetched CUDA Unified Memory on smaller datasets:** At $2^{20}$ elements, 256-bit `YMM` SIMD ($385.100\ \mu\text{s}$, $3.66\times$) approaches un-prefetched CUDA Unified Memory at block size 256 ($348.353\ \mu\text{s}$, $4.04\times$) and outperforms `CUDA Prefetch + Page Creation` at block size 1024 ($363.194\ \mu\text{s}$), demonstrating that wide CPU vector registers remain competitive when GPU memory-management overhead dominates short kernels.
+
 #### A. Challenges Encountered
+
+- **AVX2 Implementation:** Implementing packed gradient magnitude calculations, rounding, clamping, and output packing while maintaining the same numerical results as Sequential C.
+- **SIMD Boundary Handling:** Ensuring that remaining pixels that do not fit into a complete SIMD block are correctly processed through scalar cleanup.
+- **Correctness Verification:** Ensuring that all three implementations produce identical pixel values across different image patterns and resolutions.
+- **Performance Measurement:** Maintaining consistent benchmarking conditions and minimizing external factors that may affect execution times.
 
 #### B. Important Discoveries
 
+- **Parallelization Does Not Always Guarantee Better Performance:** Auto-Vectorized C performed slower than Sequential C at the 512×512 resolution, achieving a speedup of only 0.74×.
+- **AVX2 Is More Effective for Larger Images:** AVX2 Assembly achieved its highest speedup of 3.47× at the 3840×2160 resolution.
+- **Manual Vectorization Provides Greater Control:** AVX2 Assembly allows direct control over instruction selection, register utilization, and pixel processing.
+- **Optimization Can Preserve Numerical Correctness:** All 144 pixel-by-pixel comparisons passed with zero mismatches, demonstrating that SIMD optimization can improve performance without compromising correctness in the tested cases.
+- **Image Resolution Influences Optimization Efficiency:** The performance improvements varied across image resolutions, showing that the effectiveness of SIMD optimization depends on the workload.
+
 #### C. Lessons Learned
 
+- Compiler-generated SIMD instructions should be verified through optimization reports or generated assembly code.
+- Effective SIMD optimization requires proper data representation, register utilization, instruction selection, and boundary handling.
+- Correctness verification is essential before evaluating the performance of optimized implementations.
+- Repeated measurements and consistent testing conditions are necessary to obtain reliable benchmark results.
+- Automating compilation, verification, and benchmarking improves the efficiency and reproducibility of experimental procedures.
+
 ### VI. Conclusion
+
+<p align="justify">
+The project successfully compared Sequential C, Auto-Vectorized C, and AVX2 Assembly across eight image resolutions, with all three implementations producing identical outputs in correctness testing. AVX2 Assembly achieved the best performance in seven out of eight resolutions, reaching a maximum speedup of 3.47×, while Auto-Vectorized C achieved 1.94×. Overall, the results demonstrate that SIMD optimization improves Sobel Edge Detection performance while maintaining numerical correctness, although its effectiveness varies depending on image resolution and implementation.
+</p>
 
 ## Project Milestone #2
 <p align="justify">
