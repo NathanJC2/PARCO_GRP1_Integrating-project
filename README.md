@@ -195,21 +195,14 @@ AVX2 Assembly achieved the highest throughput for most of the tested resolutions
 
 ##### 4. Output Image Comparison
 
-<div align="center">
 | Original Input | Sequential C |
 |:---:|:---:|
-| <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/fb6e2812-cfe6-4755-b739-6b5fada4188b" />
- | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/61088b83-c28f-4c47-828a-81443d808a3c" />
- |
-
+| <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/fb6e2812-cfe6-4755-b739-6b5fada4188b" /> | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/61088b83-c28f-4c47-828a-81443d808a3c" /> |
 | Auto-Vectorized C | AVX2 Assembly |
-|:---:|:---:|
-| <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/5769cb4b-2228-4754-9d1e-dd6e6e0906cd" />
- | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/2c845210-7433-43a0-a05b-ef0d54a9664d" />
- |
+| <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/5769cb4b-2228-4754-9d1e-dd6e6e0906cd" /> | <img width="1024" height="1024" alt="sample_1024x1024" src="https://github.com/user-attachments/assets/2c845210-7433-43a0-a05b-ef0d54a9664d" /> |
+
 **Figure 4. Original Input Image and Sobel Edge Detection Outputs (1024×1024)**
-</div>
-<br>
+
 The output images are compared using the same grayscale input image to examine the results produced by the three implementations. The generated images show the edges detected by the Sobel filter.
 
 All three implementations received a PASS status in the recorded correctness tests across all eight image resolutions. This indicates that their outputs passed the project's correctness checks.
